@@ -14,7 +14,7 @@ cart = []
 def add_to_cart(product_name, quantity):
     product = PRODUCTS.get(product_name)
 
-    if product == None:
+    if product is None:
         print(f"Produkt '{product_name}' existiert nicht.")
         return
 
