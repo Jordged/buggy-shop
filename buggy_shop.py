@@ -1,5 +1,4 @@
 # Ein kleiner Online-Shop: Warenkorb, Rabatte, Bestellübersicht
-# Aufgabe: Finde die Fehler und erkläre was schiefläuft.
 
 PRODUCTS = {
     "apfel":  {"price": 0.50, "stock": 10},
@@ -18,8 +17,12 @@ def add_to_cart(product_name, quantity):
         print(f"Produkt '{product_name}' existiert nicht.")
         return
 
+    if product["stock"] == 0:
+        print(f"'{product_name}' ist ausverkauft.")
+        return
+
     if product["stock"] < quantity:
-        print(f"Nicht genug '{product_name}' auf Lager.")
+        print(f"Nicht genug '{product_name}' auf Lager. Verfügbar: {product['stock']}")
         return
 
     cart.append({
@@ -27,6 +30,7 @@ def add_to_cart(product_name, quantity):
         "quantity": quantity,
         "price": product["price"]
     })
+    product["stock"] -= quantity
     print(f"{quantity}x {product_name} zum Warenkorb hinzugefügt.")
 
 
@@ -47,13 +51,17 @@ def apply_discount(total, discount_percent):
 
 
 def print_receipt():
+    if not cart:
+        print("Der Warenkorb ist leer.")
+        return
+
     print("\n===== QUITTUNG =====")
     for item in cart:
         line_total = item["price"] * item["quantity"]
-        print(f"  {item['name']}: {item['quantity']}x {item['price']}€ = {line_total}€")
+        print(f"  {item['name']}: {item['quantity']}x {item['price']:.2f}€ = {line_total:.2f}€")
 
     total = calculate_total()
-    final  = apply_discount(total, 10)
+    final = apply_discount(total, 10)
 
     print(f"Zwischensumme: {total:.2f}€")
     print(f"Nach 10% Rabatt: {final:.2f}€")
